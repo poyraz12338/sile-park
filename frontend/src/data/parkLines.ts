@@ -1,5 +1,6 @@
 // IşıkPark – park çizgileri veri dosyası.
 // Koordinatlar, referans kampüs görselinin (1514 x 1470 px) piksel düzleminde verilmiştir.
+// Kırmızı çizgiler görselden piksel olarak çıkarılmıştır; tek sıralarda park sırası yolun içine ~4 px kaydırılmıştır.
 // Haritadaki bir konumu düzeltmek için yalnızca bu dosyadaki `points` değerlerini değiştirin;
 // park yerleri (kutular) bu verilerden otomatik üretilir. Kapasiteleri (count) değiştirmeyin.
 
@@ -49,57 +50,51 @@ const double = (a: number, b: number, la = "A sırası", lb = "B sırası"): Par
 
 export const LINES: ParkLine[] = [
   // ---- SFL (234) ----
-  { no: 1, zone: "SFL", rows: single(24), points: [[750, 1276], [835, 1294], [917, 1312]], verified: true },
-  { no: 2, zone: "SFL", rows: single(15), points: [[1088, 1335], [1190, 1317]], verified: true },
-  { no: 3, zone: "SFL", rows: single(25), points: [[1363, 1118], [1350, 1170], [1338, 1215], [1320, 1245]], verified: true },
+  { no: 1, zone: "SFL", rows: single(24), points: [[915, 1316], [748.1, 1279.4]], verified: true },
+  { no: 2, zone: "SFL", rows: single(15), points: [[1089.3, 1339.9], [1190.8, 1320.4]], verified: true },
+  { no: 3, zone: "SFL", rows: single(25), points: [[1322.2, 1244.3], [1337.4, 1223.3], [1342.7, 1212], [1364.2, 1129.5], [1368.7, 1118]], verified: true },
   {
-    no: 4, zone: "SFL", rows: single(22), points: [[1368, 1236], [1336, 1275], [1307, 1313]], verified: false,
-    note: "Çizgi 4'ün başlangıç ve bitiş noktaları görselde net değil.",
+    no: 4, zone: "SFL", rows: single(22), points: [[1307.2, 1317.4], [1369.4, 1234.4]], verified: true,
   },
-  { no: 5, zone: "SFL", rows: double(15, 15), points: [[1420, 1140], [1392, 1230]], verified: true },
-  { no: 6, zone: "SFL", rows: double(15, 15), points: [[1452, 1148], [1420, 1262]], verified: true },
-  { no: 7, zone: "SFL", rows: single(14), points: [[1474, 1155], [1445, 1272]], verified: true },
-  { no: 8, zone: "SFL", rows: single(14), points: [[1437, 1285], [1390, 1350], [1340, 1415]], verified: true },
-  { no: 9, zone: "SFL", rows: double(14, 14), points: [[1418, 1275], [1318, 1395]], verified: true },
+  { no: 5, zone: "SFL", rows: double(15, 15), points: [[1417.2, 1138.3], [1392.9, 1231.8]], verified: true },
+  { no: 6, zone: "SFL", rows: double(15, 15), points: [[1450.6, 1145.4], [1421.1, 1261.2]], verified: true },
+  { no: 7, zone: "SFL", rows: single(14), points: [[1439.6, 1270.4], [1471.1, 1155.9]], verified: true },
+  { no: 8, zone: "SFL", rows: single(14), points: [[1335.4, 1413.4], [1436.8, 1280.6]], verified: true },
+  { no: 9, zone: "SFL", rows: double(14, 14), points: [[1413.9, 1272.7], [1320.6, 1393.8]], verified: true },
   {
-    no: 10, zone: "SFL", rows: single(6), points: [[1297, 1348], [1302, 1405]], verified: false,
-    note: "Çizgi 10'un uzunluğu ve yönü görselde kesin değil.",
+    no: 10, zone: "SFL", rows: single(6), points: [[1306, 1405.1], [1300.1, 1352.9]], verified: true,
   },
-  { no: 11, zone: "SFL", rows: double(12, 14, "Alt sıra", "Üst sıra"), points: [[1318, 1333], [1385, 1255]], verified: true },
+  { no: 11, zone: "SFL", rows: double(12, 14, "Alt sıra", "Üst sıra"), points: [[1384.4, 1254.9], [1320.2, 1331.7]], verified: true },
 
   // ---- Ana Yol (76) ----
   {
     no: 12, zone: "AY", rows: single(76), verified: true,
-    points: [
-      [1115, 645], [1170, 722], [1197, 762], [1208, 800], [1195, 880], [1170, 960], [1140, 1035],
-      [1105, 1098], [1040, 1127], [955, 1137], [830, 1140], [645, 1137], [585, 1125], [493, 1095],
-    ],
+    points: [[494.4, 1091.4], [583.9, 1120.3], [649.3, 1131.9], [818, 1135.8], [956.8, 1132.4], [1027.2, 1124.1], [1044.4, 1120.1], [1098.2, 1095.8], [1133, 1038.6], [1144.9, 1009.2], [1185.1, 894.6], [1195.5, 856.9], [1202.6, 801.8], [1199.9, 784.3], [1192, 760.3], [1170.7, 725.3], [1115.3, 652.9], [1111.4, 645.3]],
   },
 
   // ---- Üst Yol (27) ----
-  { no: 13, zone: "UY", rows: single(27), points: [[1160, 803], [1100, 885], [1048, 968]], verified: true },
+  { no: 13, zone: "UY", rows: single(27), points: [[1045.2, 964.7], [1117.6, 868.6], [1156.9, 800.8]], verified: true },
 
   // ---- DK Binası (78) ----
   {
-    no: 14, zone: "DK", rows: single(22), points: [[716, 957], [775, 966], [840, 970], [925, 968]], verified: false,
-    note: "Çizgi 14 ile 17 arasındaki sınır görselde kesin değil.",
+    no: 14, zone: "DK", rows: single(22), points: [[718.2, 952.1], [777.5, 962.9], [839.3, 966.5], [922.7, 965.3]], verified: false,
+    note: "Çizgi 14 ile 17 tek bir kırmızı çizgi olarak çizilmiş; aradaki sınır (x≈923) doğrulanmalı.",
   },
-  { no: 15, zone: "DK", rows: single(4), points: [[673, 917], [708, 930]], verified: true },
+  { no: 15, zone: "DK", rows: single(4), points: [[707.9, 926.2], [675, 914]], verified: true },
   {
-    no: 16, zone: "DK", rows: single(21), points: [[935, 942], [985, 920], [1028, 887]], verified: false,
-    note: "Çizgi 16'nın başlangıç noktası doğrulanmalı.",
+    no: 16, zone: "DK", rows: single(21), points: [[920.1, 950.3], [950.2, 941.7], [977.4, 930], [1003, 913.7], [1029.7, 890.2]], verified: true,
   },
   {
-    no: 17, zone: "DK", rows: single(31), points: [[945, 966], [975, 957], [1025, 925], [1082, 858]], verified: false,
-    note: "Çizgi 17'nin başlangıç noktası (Çizgi 14 ile birleşim) doğrulanmalı.",
+    no: 17, zone: "DK", rows: single(31), points: [[921.9, 965.4], [944.5, 960], [972.1, 950.4], [1020, 921.8], [1079.3, 855.1]], verified: false,
+    note: "Çizgi 14 ile 17 tek bir kırmızı çizgi olarak çizilmiş; aradaki sınır (x≈923) doğrulanmalı.",
   },
 
   // ---- Mavi Yurtlar (60) ----
-  { no: 18, zone: "MY", rows: single(11), points: [[970, 562], [1007, 635]], verified: true },
-  { no: 19, zone: "MY", rows: single(7), points: [[955, 572], [975, 615]], verified: true },
-  { no: 20, zone: "MY", rows: single(33), points: [[727, 290], [805, 460], [885, 635]], verified: true },
-  { no: 21, zone: "MY", rows: single(9), points: [[893, 290], [940, 380]], verified: true },
+  { no: 18, zone: "MY", rows: single(11), points: [[1009.8, 630.3], [972.5, 560.1]], verified: true },
+  { no: 19, zone: "MY", rows: single(7), points: [[971.4, 616.8], [950.2, 574.2]], verified: true },
+  { no: 20, zone: "MY", rows: single(33), points: [[889.1, 633.3], [727.2, 285.3]], verified: true },
+  { no: 21, zone: "MY", rows: single(9), points: [[943.5, 376.6], [906.1, 308.4], [896.6, 287.4]], verified: true },
 
   // ---- Aşıklar Tepesi (10) ----
-  { no: 22, zone: "AT", rows: single(10), points: [[700, 200], [800, 183]], verified: true },
+  { no: 22, zone: "AT", rows: single(10), points: [[699.7, 203.9], [801.2, 185.9]], verified: true },
 ];

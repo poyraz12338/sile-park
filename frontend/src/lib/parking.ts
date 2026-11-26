@@ -56,8 +56,8 @@ function buildLine(line: ParkLine, zone: Zone, path: P[]): Slot[] {
     return { x: a[0] + (b[0] - a[0]) * t, y: a[1] + (b[1] - a[1]) * t, ang: Math.atan2(b[1] - a[1], b[0] - a[0]) };
   };
   const isDouble = line.rows.length === 2;
-  const offsets = isDouble ? [-5.5, 5.5] : [0];
-  const h = isDouble ? 9 : 12;
+  const offsets = isDouble ? [-3.4, 3.4] : [0];
+  const h = isDouble ? 6.2 : 8;
   const slots: Slot[] = [];
   line.rows.forEach((row, r) => {
     const step = total / row.count;

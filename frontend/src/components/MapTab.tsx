@@ -2,7 +2,7 @@ import { memo, useCallback, useLayoutEffect, useMemo, useRef, useState } from "r
 import { AlertTriangle, Maximize2, Minus, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { BUILDINGS, LOTS, MAP_H, MAP_W, ROADS } from "@/data/campusSketch";
+import { GREEN_D, LABELS, MAP_H, MAP_W, ROAD_D } from "@/data/campusSketch";
 import { LINES, ZONES, type ZoneId } from "@/data/parkLines";
 import {
   LINE_BY_NO,
@@ -13,17 +13,13 @@ import {
   STATUS_COLOR,
   STATUS_LABEL,
   UNVERIFIED_LINES,
-  smooth,
   toPath,
   zoneName,
-  type P,
 } from "@/lib/parking";
 import { useStore, type SlotStatus } from "@/lib/store";
 import { cn } from "@/lib/utils";
 
 const DETAIL_ZOOM = 2.5; // bu yakınlaştırma oranından sonra tek tek park yerleri seçilebilir
-const ROAD_PATHS = ROADS.map((r) => toPath(smooth(r as P[], 8)));
-const LOT_PATHS = LOTS.map((l) => toPath(l as P[]) + " Z");
 const LINE_D = new Map(LINES.map((l) => [l.no, toPath(LINE_PATHS.get(l.no)!)]));
 
 const Legend = () => (
@@ -226,20 +222,11 @@ export default function MapTab({ onReserved, focus }: { onReserved: () => void; 
         >
           <g transform={`translate(${view.x} ${view.y}) scale(${view.k})`}>
             <rect width={MAP_W} height={MAP_H} rx={24} fill="#101A2E" />
-            {LOT_PATHS.map((d, i) => (
-              <path key={i} d={d} fill="#1A2540" stroke="#26324D" strokeWidth={3} />
-            ))}
-            {ROAD_PATHS.map((d, i) => (
-              <path key={i} d={d} fill="none" stroke="#24304A" strokeWidth={22} strokeLinecap="round" strokeLinejoin="round" />
-            ))}
-            {BUILDINGS.map((b) => (
-              <g key={b.label} transform={`translate(${b.x} ${b.y}) rotate(${b.r})`}>
-                <rect width={b.w} height={b.h} rx={8} fill="#1C2740" stroke="#2E3B58" strokeWidth={2} />
-              </g>
-            ))}
-            {BUILDINGS.map((b) => (
-              <text key={b.label} x={b.x + b.w / 2} y={b.y - 12} textAnchor="middle" fontSize={20} fontWeight={600} fill="#64748B">
-                {b.label}
+            <path d={GREEN_D} fill="#0F2A22" fillRule="evenodd" />
+            <path d={ROAD_D} fill="#26324D" fillRule="evenodd" />
+            {LABELS.map((t) => (
+              <text key={t.text} x={t.x} y={t.y} textAnchor="middle" fontSize={22} fontWeight={600} fill="#64748B" transform={t.r ? `rotate(${t.r} ${t.x} ${t.y})` : undefined}>
+                {t.text}
               </text>
             ))}
             {/* park şeritleri */}
@@ -248,8 +235,9 @@ export default function MapTab({ onReserved, focus }: { onReserved: () => void; 
                 key={l.no}
                 d={LINE_D.get(l.no)}
                 fill="none"
-                stroke={l.verified ? "#334155" : "#78350F"}
-                strokeWidth={l.rows.length === 2 ? 26 : 18}
+                stroke={l.verified ? "#3B4A66" : "#78350F"}
+                strokeOpacity={0.9}
+                strokeWidth={l.rows.length === 2 ? 15 : 10}
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />

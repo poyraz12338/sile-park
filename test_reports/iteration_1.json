@@ -1,0 +1,67 @@
+{
+  "iteration": 1,
+  "mode": "generate",
+  "summary": "Frontend-only PWA (LocalStorage state, no backend). All 6 acceptance criteria covered with browser checks; all passed. One check re-verified against the public preview URL.",
+  "passed": 6,
+  "failed": 0,
+  "backend_lane_skipped_reason": "App is frontend-only (no backend API) per briefing seed_facts and /app/memory/SPEC.md; no backend test files were applicable.",
+  "bugs": [],
+  "action_items": [],
+  "retest_needed": false,
+  "checks": [
+    {
+      "criterion": "Reservation flow still works (login precondition)",
+      "name": "login-and-home-zones",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Demo login (20260001 / 00000000000) -> zone-card-SFL visible on Home with correct stats (485 total, 312 empty, 173 occupied, 0 reserved). Re-ran against public preview URL https://sile-park--7mcz4yl4.preview.emergentagent.com - passed (goto ~2.4s, confirming real network hit)."
+    },
+    {
+      "criterion": "Map shows exactly 485 park slots with unique IDs",
+      "name": "map-has-485-unique-slots",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "document.querySelectorAll('[data-testid^=map-slot-]') -> count 485, unique Set size 485; sample ids map-slot-SFL-05A-001 / map-slot-AY-12-001 present; svg contains 64 <path> elements (roads+lines)."
+    },
+    {
+      "criterion": "Roads render as one vector shape, map not broken, zone badges show free counts",
+      "name": "map-has-485-unique-slots",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Screenshot of Harita tab shows single road network SVG with zone badges (SFL 142 boş, Ana Yol 48 boş, Üst Yol 18 boş, DK Binası 52 boş, Mavi Yurtlar 45 boş, Aşıklar Tepesi 7 boş) rendered correctly, no console errors; single <path fill=#26324D> element confirmed for road shape."
+    },
+    {
+      "criterion": "Park slots sit on roads (do not spill into empty areas)",
+      "name": "slots-sit-on-roads",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Geometric check for AY-12-001, AY-12-040, MY-20-010, SFL-01-010, DK-17-020: each slot rect centre is either inside the road path fill (isPointInFill) or within tolerance of the road centreline (minDist 0-3.9 svg units, all <= 6 unit tolerance) after zooming into the respective zone via zone-card tap, matching the criterion's own suggested verification method."
+    },
+    {
+      "criterion": "Tapping a home zone card zooms the map to that zone",
+      "name": "zone-card-zooms-map",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Clicking zone-card-SFL navigates to map, 'Park yerine dokunun' hint text becomes visible, and map-slot-SFL-01-010 is visible/zoomed in (screenshot captured)."
+    },
+    {
+      "criterion": "Reservation flow still works",
+      "name": "reservation-flow-works",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "map-line-hit-12 click -> line-sheet visible -> picked an actually-empty plan-slot (verified via localStorage state, since plan-slot buttons carry no data-state attribute) -> slot-reserve-button -> park-countdown-text shows '10:00'; Home screen afterwards shows Boş 311, Rezerve 1 (confirmed via innerText regex), matching expected counts exactly."
+    },
+    {
+      "criterion": "Park, leave, cancel",
+      "name": "park-leave-cancel-flow",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Reserve->park-parked-button->park-elapsed-text visible, home 'Dolu' count incremented by 1 (173->174). park-leave-button->park-empty-state shown, Profile page contains history row for the parked slot id (e.g. AY-12-002), and localStorage slot state reverts to 'empty'. Second reservation on a fresh empty slot -> park-cancel-button -> park-empty-state shown, localStorage slot state reverts to 'empty'."
+    }
+  ],
+  "notes": [
+    "Two findings were investigation artifacts, not app bugs: (1) initial geometric distance check used too few path-length samples (500) producing false positives up to 14 units off; raising sampling to 8000 points resolved it, confirming all sampled slots sit within ~4 units of the road centreline. (2) plan-slot buttons expose no data-state attribute, and the app's LocalStorage seed data is randomized per load (not deterministic), so naive 'first slot' selection intermittently picked an already-occupied slot; checks were corrected to read localStorage to pick a genuinely empty slot before clicking - this is a test-authoring detail, not an app defect.",
+    "map-line-hit-<n> elements and the line tap-to-sheet interaction only exist in the zoomed-out overview (not in zone detail mode after a zone-card tap), which matches the app's intended two-tier interaction model described in the briefing/spec.",
+    "No console errors observed on any check."
+  ]
+}
