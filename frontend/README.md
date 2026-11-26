@@ -26,25 +26,9 @@ Tüm yollar göreli (`base: "./"`) olduğundan `https://<kullanıcı>.github.io/
 2. `dist/` klasörünün içeriğini bir `gh-pages` dalına (veya reponun `docs/` klasörüne) kopyalayıp gönderin.
 3. GitHub → Settings → Pages → kaynak olarak ilgili dal/klasörü seçin.
 
-**Yöntem 2 – GitHub Actions:** Settings → Pages → Source: "GitHub Actions" seçin ve `.github/workflows/pages.yml` ekleyin:
-
-```yaml
-name: Pages
-on: { push: { branches: [main] } }
-permissions: { contents: read, pages: write, id-token: write }
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    environment: { name: github-pages }
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22 }
-      - run: cd frontend && yarn install --frozen-lockfile && yarn build
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: frontend/dist }
-      - uses: actions/deploy-pages@v4
-```
+**Yöntem 2 – GitHub Actions (önerilen):** Repoda hazır `.github/workflows/pages.yml` dosyası vardır.
+GitHub → Settings → Pages → Source: **GitHub Actions** seçin; `main` dalına her gönderimde uygulama otomatik derlenip
+`https://<kullanıcı>.github.io/<repo>/` adresinde yayınlanır.
 
 ## iPhone'a ekleme
 
