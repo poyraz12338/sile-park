@@ -1,5 +1,5 @@
 import { memo, useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { AlertTriangle, Maximize2, Minus, Plus } from "lucide-react";
+import { Maximize2, Minus, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { GREEN_D, LABELS, MAP_H, MAP_W, ROAD_D } from "@/data/campusSketch";
@@ -12,7 +12,6 @@ import {
   SLOT_BY_ID,
   STATUS_COLOR,
   STATUS_LABEL,
-  UNVERIFIED_LINES,
   toPath,
   zoneName,
 } from "@/lib/parking";
@@ -320,14 +319,6 @@ export default function MapTab({ onReserved, focus }: { onReserved: () => void; 
           ))}
         </div>
 
-        {UNVERIFIED_LINES.length > 0 && (
-          <div className="absolute inset-x-3 bottom-3 flex items-start gap-2 rounded-xl border border-[#F59E0B]/30 bg-[#172033]/95 p-2.5 text-[11px] leading-snug text-[#FBBF24]" data-testid="map-unverified-note">
-            <AlertTriangle className="mt-px size-3.5 shrink-0" />
-            <span>
-              Konumu doğrulanması gereken çizgiler: {UNVERIFIED_LINES.map((l) => l.no).join(", ")}. Harita yaklaşık bir krokidir; doluluk yalnızca bu cihazda geçerlidir.
-            </span>
-          </div>
-        )}
       </div>
 
       <Sheet
