@@ -5,4 +5,5 @@ Frontend-only PWA (no backend used). All state in LocalStorage key `isikpark_dat
 - Seed per zone: SFL 142 free, AY 48, UY 18, DK 52, MY(Mavi Yurtlar) 45, AT 7 → 312 free / 173 occupied.
 - Flow: map (SVG, pinch/zoom, line tap → plan sheet) → Rezerve Et (10 min, expiresAt timestamp) → Park Yerim (Park Ettim / İptal) → parked timer → Otoparktan Ayrıldım → history.
 - Tabs: home, map, park, profile (state in AppShell; single Route "*").
+- Home zone cards (zone-card-<ID>) open the map zoomed to that zone (detail mode, slots tappable).
 - SW: public/sw.js + src/lib/pwa.ts (prod build only). vite base "./" for GitHub Pages.

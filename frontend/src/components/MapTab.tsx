@@ -3,7 +3,7 @@ import { AlertTriangle, Maximize2, Minus, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { BUILDINGS, LOTS, MAP_H, MAP_W, ROADS } from "@/data/campusSketch";
-import { LINES, ZONES } from "@/data/parkLines";
+import { LINES, ZONES, type ZoneId } from "@/data/parkLines";
 import {
   LINE_BY_NO,
   LINE_PATHS,
@@ -76,7 +76,7 @@ const SlotsLayer = memo(function SlotsLayer({
   );
 });
 
-export default function MapTab({ onReserved }: { onReserved: () => void }) {
+export default function MapTab({ onReserved, focus }: { onReserved: () => void; focus?: ZoneId | null }) {
   const { data, zones, reserve } = useStore();
   const wrap = useRef<HTMLDivElement>(null);
   const base = useRef(0.25);
@@ -95,11 +95,32 @@ export default function MapTab({ onReserved }: { onReserved: () => void }) {
     setView({ k, x: (width - MAP_W * k) / 2, y: (height - MAP_H * k) / 2 });
   }, []);
 
+  // Seçilen bölgeye yakınlaştır (ana sayfadaki bölge kartından gelindiğinde)
+  const focusZone = useCallback((zone: ZoneId) => {
+    const el = wrap.current;
+    if (!el) return;
+    const { width, height } = el.getBoundingClientRect();
+    const zs = SLOTS.filter((s) => s.zone === zone);
+    const xs = zs.map((s) => s.cx);
+    const ys = zs.map((s) => s.cy);
+    const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+    const pad = 40;
+    const fitK = Math.min(width / (x1 - x0 + pad * 2), height / (y1 - y0 + pad * 2));
+    const k = Math.min(Math.max(fitK, base.current * DETAIL_ZOOM), base.current * 14);
+    // Tamamı sığmıyorsa park yerlerinin yoğun olduğu kısma (medyan) odaklan
+    const fits = k <= fitK;
+    const med = (a: number[]) => [...a].sort((m, n) => m - n)[Math.floor(a.length / 2)];
+    const cx = fits ? (x0 + x1) / 2 : med(xs);
+    const cy = fits ? (y0 + y1) / 2 : med(ys);
+    setView({ k, x: width / 2 - cx * k, y: height / 2 - cy * k });
+  }, []);
+
   useLayoutEffect(() => {
     fit();
+    if (focus) focusZone(focus);
     window.addEventListener("resize", fit);
     return () => window.removeEventListener("resize", fit);
-  }, [fit]);
+  }, [fit, focus, focusZone]);
 
   const zoomAt = useCallback((cx: number, cy: number, factor: number) => {
     setView((v) => {

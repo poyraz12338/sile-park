@@ -4,8 +4,9 @@ import { DEMO, RESERVATION_MS, useNow, useStore } from "@/lib/store";
 import { SLOT_BY_ID, STATUS_COLOR, zoneName } from "@/lib/parking";
 import { hms, mmss } from "@/lib/format";
 import type { Tab } from "@/components/BottomNav";
+import type { ZoneId } from "@/data/parkLines";
 
-export default function HomeTab({ go }: { go: (t: Tab) => void }) {
+export default function HomeTab({ go, openZone }: { go: (t: Tab) => void; openZone: (z: ZoneId) => void }) {
   const { totals, zones, data } = useStore();
   const now = useNow();
   const pct = totals.capacity ? Math.round(((totals.occupied + totals.reserved) / totals.capacity) * 100) : 0;
@@ -105,12 +106,19 @@ export default function HomeTab({ go }: { go: (t: Tab) => void }) {
       </button>
 
       <section>
-        <h2 className="mb-3 text-lg font-bold">Otopark bölgeleri</h2>
+        <h2 className="mb-3 text-lg font-bold">Otopark bölgeleri <span className="text-xs font-medium text-[#94A3B8]">· haritada görmek için dokunun</span></h2>
         <div className="grid grid-cols-2 gap-3">
           {zones.map((z) => {
             const freePct = z.capacity ? (z.empty / z.capacity) * 100 : 0;
             return (
-              <div key={z.id} className="rounded-2xl border border-slate-700/40 bg-[#172033] p-4" data-testid={`zone-card-${z.id}`}>
+              <button
+                type="button"
+                key={z.id}
+                onClick={() => openZone(z.id)}
+                aria-label={`${z.name} bölgesini haritada göster`}
+                className="rounded-2xl border border-slate-700/40 bg-[#172033] p-4 text-left transition-transform hover:border-[#3B82F6]/50 active:scale-[0.98]"
+                data-testid={`zone-card-${z.id}`}
+              >
                 <p className="text-sm font-semibold">{z.name}</p>
                 <p className="mt-1 text-2xl font-extrabold tabular-nums text-[#4ADE80]" data-testid={`zone-card-${z.id}-empty`}>
                   {z.empty}
@@ -123,7 +131,7 @@ export default function HomeTab({ go }: { go: (t: Tab) => void }) {
                   Dolu {z.occupied}
                   {z.reserved > 0 && ` · Rezerve ${z.reserved}`}
                 </p>
-              </div>
+              </button>
             );
           })}
         </div>
