@@ -1,0 +1,177 @@
+{
+  "project_name": "IŞIKPARK - Akıllı Kampüs Otopark PWA",
+  "archetype": "THE PERFORMANCE PRO / iOS Tactical Dark",
+  "theme": "dark",
+  "colors": {
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#0B1120",
+        "on_bg": "#F8FAFC",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "link": "#3B82F6",
+          "error": "#EF4444",
+          "success": "#22C55E",
+          "warning": "#F59E0B"
+        }
+      },
+      {
+        "name": "card_panel",
+        "kind": "solid",
+        "bg": "#172033",
+        "on_bg": "#F8FAFC",
+        "on_bg_muted": "#94A3B8",
+        "roles": {
+          "link": "#60A5FA",
+          "error": "#F87171",
+          "success": "#4ADE80",
+          "warning": "#FBBF24"
+        }
+      },
+      {
+        "name": "bottom_nav_glass",
+        "kind": "glass",
+        "contrast_against": "#0B1120",
+        "guarantee": "backdrop-blur-xl bg-[#0B1120]/90 border-t border-slate-800/80 shadow-2xl",
+        "on_bg": "#F8FAFC",
+        "on_bg_muted": "#64748B",
+        "roles": {
+          "active_tab": "#3B82F6"
+        }
+      },
+      {
+        "name": "map_canvas",
+        "kind": "solid",
+        "bg": "#0D1527",
+        "on_bg": "#F8FAFC",
+        "on_bg_muted": "#94A3B8"
+      },
+      {
+        "name": "badge_empty",
+        "kind": "solid",
+        "bg": "#052E16",
+        "on_bg": "#4ADE80",
+        "on_bg_muted": "#22C55E"
+      },
+      {
+        "name": "badge_occupied",
+        "kind": "solid",
+        "bg": "#450A0A",
+        "on_bg": "#F87171",
+        "on_bg_muted": "#EF4444"
+      },
+      {
+        "name": "badge_reserved",
+        "kind": "solid",
+        "bg": "#451A03",
+        "on_bg": "#FBBF24",
+        "on_bg_muted": "#F59E0B"
+      },
+      {
+        "name": "badge_selected",
+        "kind": "solid",
+        "bg": "#1E3A8A",
+        "on_bg": "#93C5FD",
+        "on_bg_muted": "#3B82F6"
+      }
+    ],
+    "accent": "#3B82F6",
+    "on_accent": "#FFFFFF",
+    "status_colors": {
+      "empty": "#22C55E",
+      "occupied": "#EF4444",
+      "reserved": "#F59E0B",
+      "selected": "#3B82F6"
+    }
+  },
+  "typography": {
+    "font_family_import": "@fontsource-variable/plus-jakarta-sans",
+    "font_family_heading": "'Plus Jakarta Sans Variable', -apple-system, BlinkMacSystemFont, sans-serif",
+    "font_family_sans": "'Plus Jakarta Sans Variable', -apple-system, BlinkMacSystemFont, sans-serif",
+    "font_family_mono": "'JetBrains Mono Variable', monospace",
+    "scale_px": {
+      "display": 36,
+      "h1": 28,
+      "h2": 22,
+      "h3": 18,
+      "body": 15,
+      "caption": 13
+    },
+    "mobile_rules": "Optimized for iOS web app viewports (390px-430px base width). All text strictly meets APCA/WCAG AA contrast."
+  },
+  "entry_surfaces": {
+    "/": "dark iOS mobile container with top campus status bar, circular occupancy ring, quick actions, 6 zone cards, and fixed bottom tab navigation",
+    "/login": "dark iOS branded modal card with Işık University crest mark, student id/demo inputs, remember me toggle, and primary demo login button"
+  },
+  "layout_and_architecture": {
+    "container_style": "max-w-md mx-auto min-h-screen bg-[#0B1120] text-[#F8FAFC] pb-24 relative select-none font-sans overflow-x-hidden antialiased",
+    "safe_area_support": "pt-[env(safe-area-inset-top,16px)] pb-[calc(env(safe-area-inset-bottom,16px)+64px)] px-4",
+    "navigation_pattern": "Fixed bottom iOS TabBar with 4 tabs (Ana Sayfa, Harita, Park Yerim, Profil) using glassmorphic backdrop-blur-xl bg-[#0B1120]/90 border-t border-slate-800/80 with active glow pill indicator."
+  },
+  "components": {
+    "top_bar": {
+      "path": "@/components/TopHeader.tsx",
+      "purpose": "Shows IŞIKPARK logo badge, Şile Kampüsü subtitle, live clock, and quick connection/offline status"
+    },
+    "dashboard_stats": {
+      "path": "@/components/DashboardStats.tsx",
+      "purpose": "Occupancy Donut/Ring chart using Recharts or SVG circle + metrics (Toplam 485, Boş 142, Dolu 310, Rezerve 33), En Boş Bölge highlight, Haritadan Park Yeri Bul CTA"
+    },
+    "zone_cards": {
+      "path": "@/components/ZoneCardsGrid.tsx",
+      "purpose": "6 Campus Zones: Rektörlük (A), Mühendislik & Fen (B), İİSBF & Mimarlık (C), Yurtlar Bölgesi (D), Sosyal Tesis & Spor (E), Giriş Açık Otopark (F) with live slot counts and direct map filter buttons"
+    },
+    "interactive_map": {
+      "path": "@/components/InteractiveCampusMap.tsx",
+      "purpose": "Custom high-precision SVG map with 22 parking lines (çizgiler), 485 slots, zoom/pan controls, zone clusters when zoomed out, individual slot tap when zoomed in, slot detail bottom sheet with 'Rezerve Et' (10 dk geri sayım)"
+    },
+    "my_parking_panel": {
+      "path": "@/components/MyParkingView.tsx",
+      "purpose": "Reservation state: 10-minute circular countdown timer, 'Park Ettim' and 'İptal' actions. Active park state: Park başlangıç saati, geçen süre kronometresi, 'Otoparktan Ayrıldım' button"
+    },
+    "profile_panel": {
+      "path": "@/components/ProfileView.tsx",
+      "purpose": "User student info, past parking sessions list (tarih, bölge, yer no, süre), PWA offline status, 'Demo Verilerini Sıfırla' (with confirm dialog), and Logout"
+    },
+    "bottom_tab_bar": {
+      "path": "@/components/BottomTabBar.tsx",
+      "purpose": "Smooth iOS-style bottom bar with data-testid on every tab button"
+    }
+  },
+  "motion": {
+    "philosophy": "Micro-interactions and subtle transitions only. No distracting heavy animations. Snappy iOS response.",
+    "page_transition": "Simple opacity + Y-axis slide (150ms)",
+    "tap_feedback": "active:scale-[0.98] transition-transform duration-100",
+    "timer_pulse": "Subtle breathing amber glow when reservation < 2 minutes"
+  },
+  "accessibility": {
+    "wcag_level": "WCAG AA (APCA checked)",
+    "color_safety": "All states use high-contrast color indicators accompanied by explicit text labels (Boş, Dolu, Rezerve, Seçili) and clear icons for colorblind users",
+    "tap_targets": "Minimum 44x44px clickable area on mobile screens",
+    "data_testids": "Strict role-based kebab-case data-testid on all tabs, buttons, inputs, slots, stats, and dialogs"
+  },
+  "local_storage_schema": {
+    "isikpark_user": "{ student_no: string, name: string, is_logged_in: boolean, remember_me: boolean }",
+    "isikpark_slots_data": "Array of 485 slots with { id, zone_id, line_id, slot_number, status: 'empty'|'occupied'|'reserved', reserved_by?: string, reserved_until?: number, parked_at?: number }",
+    "isikpark_active_reservation": "{ slot_id: string, expires_at: number, status: 'reserved'|'parked', started_at?: number }",
+    "isikpark_history": "Array of { id, slot_id, zone_name, start_time, end_time, duration_minutes }"
+  },
+  "instructions_to_main_agent": [
+    "Run fully offline and frontend-only with LocalStorage persistence so it works seamlessly on GitHub Pages and iOS Safari PWA.",
+    "Follow the iOS Dark Tactical theme strictly (#0B1120 background, #172033 card panels, #3B82F6 primary accent, with green/red/amber/blue status badges).",
+    "Provide demo credentials on the login screen (Öğrenci No: 20240101, Şifre/Kimlik: demo) for instant one-click login.",
+    "Create realistic SVG interactive campus map for Işık Üniversitesi Şile Kampüsü showing the 6 distinct zones, 22 parking lines, and 485 individual slots with intuitive zoom/pan and slot selection.",
+    "Ensure 10-minute countdown timer runs accurately and updates LocalStorage, allowing transition from 'Rezerve' to 'Park Ettim' or 'İptal'.",
+    "Include Reset Demo Data button with confirmation modal in Profile tab.",
+    "Ensure all buttons and inputs have descriptive data-testid attributes for testing.",
+    "Import @fontsource-variable/plus-jakarta-sans in index.css as defined in the typography guidelines."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
+    "no_universal_transition": "Do not use 'transition: all'. Use target properties like 'transition-colors' or 'transition-transform'.",
+    "button_style": "Pill-shaped or rounded-xl with subtle 1px border highlights border-slate-700/60 and active click states.",
+    "spacing": "iOS card padding (p-4 to p-5), consistent gap-3 and gap-4 hierarchies.",
+    "toasts": "Use Sonner component for feedback like 'Rezervasyonunuz oluşturuldu', 'Park tamamlandı', 'Rezervasyon iptal edildi'."
+  }
+}

@@ -1,11 +1,11 @@
 import { Routes, Route } from "react-router-dom";
-import Home from "@/pages/Home";
+import AppShell from "@/pages/AppShell";
 
-// One <Route> per page in src/pages; BrowserRouter already wraps this in main.tsx.
+// Tek ekranlı PWA: sekmeler AppShell içinde yönetilir (GitHub Pages alt klasöründe her yol eşleşir).
 export default function App() {
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
+      <Route path="*" element={<AppShell />} />
     </Routes>
   );
 }

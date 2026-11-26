@@ -37,6 +37,8 @@ if (!hotReloadDisabled) {
 export default defineConfig(async () => {
   const emergentOverlay = await loadEmergentOverlay();
   return {
+    // Göreli yollar: GitHub Pages alt klasöründe (/<repo>/) çalışır
+    base: "./",
     plugins: [
       react(),
       tailwindcss(),
